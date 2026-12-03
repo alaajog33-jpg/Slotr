@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slotr – One cancellation. Another opportunity.</title>
+<style>
+:root{--bg:#faf6ec;--bg2:#efe6d2;--card:#fffdf8;--ink:#0f1c33;--mute:#5d6678;--navy:#0f1c33;--gold:#b8923f;--line:#e3d8bf;--ok:#2e7d4f;--bad:#b3392f;--warn:#b7791f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1424;--bg2:#13203a;--card:#162640;--ink:#f5efe0;--mute:#a7b0c2;--navy:#06101f;--line:#2a3b5c}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+h1,h2,h3{margin:0 0 .4em;font-weight:600;letter-spacing:.2px}p{margin:.3em 0}
+button,input,select,textarea{font:inherit;color:inherit}
+.sans,button,input,select,textarea,nav,.tag,.chip{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:#f5efe0;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{font-size:24px;font-weight:700;color:#f5efe0;cursor:pointer;white-space:nowrap}.logo b{color:var(--gold)}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{color:#d9d2c0;padding:8px 11px;border-radius:20px;font-size:13px;white-space:nowrap;cursor:pointer;text-decoration:none}
+nav a.on,nav a:hover{background:rgba(184,146,63,.25);color:#fff}
+.bell{background:none;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:20px;padding:6px 12px;cursor:pointer;position:relative}
+.bell i{position:absolute;top:-6px;right:-4px;background:var(--gold);color:#111;font-style:normal;font-size:11px;border-radius:10px;padding:0 6px}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+.hero{background:linear-gradient(135deg,#0f1c33,#1d3257);color:#f5efe0;border-radius:20px;padding:34px 28px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,46px)}.hero em{color:var(--gold);font-style:normal}
+.hero .sub{max-width:560px;color:#d9d2c0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .bd{padding:14px 16px}
+.img{height:150px;position:relative}.img svg{position:absolute;inset:0;width:100%;height:100%}
+.img .tag{position:absolute;top:10px;left:10px}
+.tag{background:var(--gold);color:#111;font-size:12px;font-weight:700;padding:3px 9px;border-radius:12px;display:inline-block}
+.tag.n{background:var(--navy);color:#f5efe0}
+.btn{background:var(--navy);color:#f5efe0;border:0;border-radius:10px;padding:9px 16px;cursor:pointer;font-size:14px}
+.btn.g{background:var(--gold);color:#111;font-weight:700}.btn.o{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.s{padding:6px 11px;font-size:13px}.btn:hover{filter:brightness(1.1)}.btn[disabled]{opacity:.5;cursor:default}
+.old{text-decoration:line-through;color:var(--mute);font-size:14px}.new{font-size:22px;font-weight:700;color:var(--ok)}
+.pct{background:var(--bad);color:#fff;border-radius:8px;padding:2px 8px;font-size:13px;font-family:system-ui}
+.mut{color:var(--mute);font-size:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.sec{margin-top:34px}.sec>h2{font-size:26px;border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:3px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--navy);color:#f5efe0;border-color:var(--gold)}
+.note{font-family:system-ui;font-size:12px;color:var(--mute);background:var(--bg2);border-radius:8px;padding:6px 10px;margin:10px 0}
+.st{font-family:system-ui;font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;color:#fff}
+.Pending{background:var(--warn)}.Approved,.Confirmed,.Completed{background:var(--ok)}.Rejected,.Cancelled{background:var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(5,10,20,.6);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:var(--card);border-radius:18px;max-width:440px;width:100%;padding:22px;max-height:90vh;overflow:auto}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 3px;font-family:system-ui}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--navy);color:#f5efe0;border:1px solid var(--gold);padding:11px 18px;border-radius:12px;z-index:60;font-family:system-ui;font-size:14px;max-width:92vw}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.stp{flex:1;min-width:140px;padding:10px;border-radius:12px;border:1px dashed var(--line);opacity:.4;font-size:13px;font-family:system-ui;transition:.4s}
+.stp.on{opacity:1;border:1px solid var(--gold);background:var(--bg2)}
+.star{font-size:26px;cursor:pointer;color:var(--line);background:none;border:0}.star.on{color:var(--gold)}
+.two{display:grid;gap:18px;grid-template-columns:1fr}@media(min-width:860px){.two{grid-template-columns:1fr 1.3fr}}
+.mapw{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}.mapw svg{display:block;width:100%}
+.li{padding:12px 14px;border-bottom:1px solid var(--line)}.li:last-child{border:0}
+.pts{font-size:44px;color:var(--gold);font-weight:700}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:20px;font-family:system-ui}
+</style></head><body>
+<header><div class="logo" data-a="go" data-v="home">Slot<b>r</b></div><nav id="nav"></nav><button class="bell" data-a="go" data-v="alerts" id="bell">🔔<i id="bc"></i></button></header>
+<main id="app"></main><div id="ov"></div>
+<footer>Slotr is a demonstration prototype. All hotels, venues, prices, swaps, maps and payments are fictional simulated data.</footer>
+<script>
+const SAR=n=>"SAR "+Math.round(n).toLocaleString("en-US");
+const NAV=[["home","Home"],["stayrush","StayRush"],["dna","Room DNA"],["alerts","Price Alerts"],["swap","Swap Your Slot"],["events","Event Spaces"],["map","Explore Map"],["rewards","Rewards Wallet"],["bookings","My Bookings"]];
+const AM=["Pool","Spa","Gym","Kids Club","Airport Shuttle","Breakfast"],ACT=["Shopping","Beach & Water","Dining","Culture & Heritage","Family Fun","Business"],CITIES=["Riyadh","Jeddah","Al-Ahsa","Al Khobar","Dammam"];
+const mk=(i,n,c,t,b,r,m,md,a,ac,x,y,h)=>({i,n,c,t,b,p:b,r,m,md,a:a.split(","),ac:ac.split(","),x,y,h});
+const H=[
+mk(1,"Najd Grand Hotel","Riyadh","c",640,4.6,"Najd Galleria",0.8,"Pool,Gym,Breakfast,Airport Shuttle","Shopping,Dining,Business",30,40,35),
+mk(2,"Diriyah Heights","Riyadh","c",920,4.8,"Heritage Square Mall",1.2,"Pool,Spa,Gym,Breakfast","Culture & Heritage,Dining",68,22,28),
+mk(13,"Olaya Residences","Riyadh","c",480,4.3,"Olaya Boulevard Stores",0.4,"Gym,Kids Club,Breakfast","Shopping,Family Fun",55,60,215),
+mk(3,"Red Sea Pearl Resort","Jeddah","b",880,4.7,"Corniche Mall",1.5,"Pool,Spa,Kids Club,Breakfast","Beach & Water,Family Fun,Dining",25,35,195),
+mk(4,"Corniche Crown","Jeddah","b",560,4.4,"Marina Walk Stores",0.6,"Pool,Gym,Breakfast","Beach & Water,Shopping",28,60,205),
+mk(5,"Balad Boutique Hotel","Jeddah","c",430,4.3,"Old Town Souq",0.3,"Breakfast,Airport Shuttle","Culture & Heritage,Shopping,Dining",60,30,20),
+mk(6,"Oasis Palms Hotel","Al-Ahsa","c",380,4.5,"Hofuf Plaza",1,"Pool,Spa,Breakfast","Culture & Heritage,Family Fun",35,40,110),
+mk(7,"Hofuf Heritage Inn","Al-Ahsa","c",290,4.2,"Qaisariah Market",0.5,"Breakfast,Gym","Culture & Heritage,Shopping",65,55,40),
+mk(8,"Gulf Horizon Hotel","Al Khobar","b",740,4.6,"Corniche Centre",0.9,"Pool,Spa,Gym,Kids Club,Breakfast","Beach & Water,Dining,Family Fun",78,30,200),
+mk(9,"Khobar Skyline","Al Khobar","c",520,4.4,"Rashid Mall",0.7,"Pool,Gym,Airport Shuttle","Shopping,Business,Dining",45,50,225),
+mk(12,"Pearl Marina Suites","Al Khobar","b",980,4.9,"Marina Boulevard",1.1,"Pool,Spa,Gym,Kids Club,Breakfast,Airport Shuttle","Beach & Water,Dining,Shopping",82,58,185),
+mk(10,"Dammam Bay Resort","Dammam","b",610,4.5,"Bay Mall",1.8,"Pool,Kids Club,Breakfast","Beach & Water,Family Fun",80,35,190),
+mk(11,"Falcon Business Hotel","Dammam","c",350,4.1,"Falcon Stores",0.6,"Gym,Airport Shuttle,Breakfast","Business,Shopping",40,50,230)];
+const V=[
+{i:1,n:"Royal Ballroom Riyadh",c:"Riyadh",k:"Wedding hall",cap:600,p:12000,fac:["Stage","Bridal suite","Valet","Catering"],x:45,y:30,h:42},
+{i:2,n:"Summit Rooms Riyadh",c:"Riyadh",k:"Meeting room",cap:80,p:2500,fac:["Projector","Video conferencing","Coffee service"],x:75,y:55,h:215},
+{i:3,n:"Lagoon Hall Jeddah",c:"Jeddah",k:"Wedding hall",cap:800,p:15000,fac:["Sea view","Stage","Bridal suite","Catering"],x:40,y:45,h:190},
+{i:4,n:"Harbor Meeting Centre",c:"Jeddah",k:"Meeting room",cap:60,p:1800,fac:["Whiteboards","Wi-Fi","Catering"],x:30,y:22,h:205},
+{i:5,n:"Palm Garden Hall",c:"Al-Ahsa",k:"Wedding hall",cap:500,p:8000,fac:["Garden terrace","Stage","Parking"],x:50,y:35,h:120},
+{i:6,n:"Pearl Convention Suite",c:"Al Khobar",k:"Meeting room",cap:150,p:4200,fac:["Projector","Breakout rooms","Catering"],x:62,y:40,h:225},
+{i:7,n:"Majlis Grand Hall",c:"Dammam",k:"Wedding hall",cap:700,p:9500,fac:["Stage","Bridal suite","Valet","Parking"],x:55,y:30,h:30},
+{i:8,n:"Innovation Hub Dammam",c:"Dammam",k:"Meeting room",cap:40,p:1500,fac:["Smart screen","Wi-Fi","Coffee service"],x:30,y:25,h:235}];
+const ROOMS={"Deluxe King":1,"Executive Suite":1.5,"Family Room":1.25};
+const hid=i=>H.find(h=>h.i==i), vid=i=>V.find(v=>v.i==i);
+let S={route:"home",deals:[],watch:new Set([8,3]),notes:[{t:"Welcome to Price Alerts. Tap Simulate price drop to see a live update.",time:"now",read:false}],
+ bookings:[{id:"B1",t:"h",hid:8,name:"Gulf Horizon Hotel",city:"Al Khobar",d:"2026-12-18 → 2026-12-20",price:1480,st:"Confirmed",ref:"SLT-4821"},
+ {id:"B2",t:"h",hid:1,name:"Najd Grand Hotel",city:"Riyadh",d:"2026-12-26 → 2026-12-28",price:1280,st:"Confirmed",ref:"SLT-7730"},
+ {id:"B3",t:"h",hid:6,name:"Oasis Palms Hotel",city:"Al-Ahsa",d:"2026-11-02 → 2026-11-04",price:760,st:"Completed",ref:"SLT-2210"},
+ {id:"B4",t:"h",hid:3,name:"Red Sea Pearl Resort",city:"Jeddah",d:"2026-10-10 → 2026-10-13",price:2640,st:"Completed",ref:"SLT-1984"}],
+ offers:[{id:"O1",owner:"Layla A.",hid:3,room:"Deluxe King",d:"2026-12-19 → 2026-12-21",price:1760},{id:"O2",owner:"Omar S.",hid:12,room:"Executive Suite",d:"2026-12-22 → 2026-12-24",price:2940},
+ {id:"O3",owner:"Huda K.",hid:2,room:"Family Room",d:"2026-12-27 → 2026-12-29",price:2300},{id:"O4",owner:"Faisal R.",hid:10,room:"Deluxe King",d:"2026-12-18 → 2026-12-20",price:1220}],
+ swaps:[],pts:300,redeemed:[],reviewed:{},rv:{},rate:{},
+ dna:{city:"Any",type:"Any",budget:700,mall:true,act:[],am:[],res:null},sim:{bk:"B1",step:-1},mapV:1,mapC:"Riyadh",modal:null,evSel:{}};
+const nid=(()=>{let n=100;return()=>++n})();
+function art(h,k){const c=`hsl(${h},40%,25%)`;let s="";
+ if(k=="b")s=`<circle cx="150" cy="35" r="14" fill="#f4d27a"/><path d="M0 85 Q25 75 50 85 T100 85 T150 85 T200 85 V120 H0Z" fill="rgba(255,255,255,.35)"/><path d="M0 100 Q25 92 50 100 T100 100 T150 100 T200 100 V120 H0Z" fill="rgba(255,255,255,.25)"/><rect x="60" y="40" width="50" height="50" fill="rgba(10,20,40,.7)"/><rect x="70" y="25" width="30" height="20" fill="rgba(10,20,40,.6)"/>`;
+ else if(k=="h")s=`<path d="M30 120V55a35 35 0 0 1 70 0V120ZM110 120V70a28 28 0 0 1 56 0V120Z" fill="rgba(10,20,40,.55)"/><circle cx="165" cy="30" r="3" fill="#f4d27a"/><circle cx="40" cy="25" r="2" fill="#f4d27a"/>`;
+ else s=`<circle cx="165" cy="30" r="12" fill="#f4d27a" opacity=".8"/>`+[[20,60,28],[52,35,30],[86,50,26],[116,25,32],[152,55,28]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${120-y}" fill="rgba(10,20,40,.6)"/>`).join("")+`<g fill="#f4d27a" opacity=".6"><rect x="58" y="45" width="4" height="4"/><rect x="122" y="35" width="4" height="4"/><rect x="26" y="70" width="4" height="4"/></g>`;
+ return `<div class="img" style="background:linear-gradient(160deg,${c},hsl(${h},55%,62%))"><svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMax slice">${s}</svg>`}
+const imgEnd="</div>";
+const toast=m=>{const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)};
+const stars=r=>"★".repeat(Math.round(r))+"☆".repeat(5-Math.round(r));
+const unread=()=>S.notes.filter(n=>!n.read).length;
+function note(t){S.notes.unshift({t,time:new Date().toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}),read:false})}
+function addDeal(h,room,disc,left){S.deals.unshift({id:nid(),hid:h.i,room,disc,left:left||1,exp:Date.now()+(20+Math.random()*25)*60000,fresh:true})}
+[[2,"Executive Suite",32,2],[9,"Deluxe King",28,1],[11,"Family Room",24,3],[12,"Executive Suite",35,1]].forEach(([i,r,d,l])=>{addDeal(hid(i),r,d,l);S.deals[0].fresh=false});
+const dealPrice=d=>{const h=hid(d.hid),o=h.b*ROOMS[d.room];return[o,o*(1-d.disc/100)]};
+function hotelCard(h,extra=""){return `<div class="card">${art(h.h,h.t)}<span class="tag n">${h.t=="b"?"Beachfront":"City"}</span>${imgEnd}<div class="bd"><div class="row sp"><h3 style="margin:0">${h.n}</h3><span class="mut">★ ${h.r}</span></div><div class="mut">${h.c} · ${h.m} ${h.md} km</div><div class="mut">${h.a.join(" · ")}</div><div class="row sp" style="margin-top:8px"><b style="font-size:19px">${SAR(h.p)}<span class="mut"> /night</span></b></div>${extra}</div></div>`}
+function dealCard(d){const h=hid(d.hid),[o,p]=dealPrice(d);return `<div class="card">${art(h.h,h.t)}<span class="tag">${d.fresh?"JUST CANCELLED":"STAYRUSH"}</span>${imgEnd}<div class="bd"><div class="row sp"><h3 style="margin:0">${h.n}</h3><span class="pct">−${d.disc}%</span></div><div class="mut">${h.c} · ${d.room} · ★ ${h.r}</div><div class="mut">${h.a.slice(0,4).join(" · ")}</div><div class="row" style="margin:8px 0"><span class="old">${SAR(o)}</span><span class="new">${SAR(p)}</span></div><div class="row sp mut"><span>${d.left} room${d.left>1?"s":""} left</span><span>⏱ <span class="cd" data-e="${d.exp}"></span></span></div><div class="mut" style="font-size:12px">Discount approved by hotel</div><button class="btn g" style="width:100%;margin-top:10px" data-a="bookDeal" data-v="${d.id}">Book instantly</button></div></div>`}
+const V_home=()=>`<div class="hero"><span class="tag">NEW · StayRush</span><h1 style="margin-top:10px">One cancellation.<br><em>Another opportunity.</em></h1><p class="sub">When a guest cancels, the room goes live instantly at a hotel-approved discount. Be the next guest. Slotr also helps you swap reservations, track price drops and earn rewards for honest reviews.</p><div class="row" style="margin-top:16px"><button class="btn g" data-a="go" data-v="stayrush">Explore live StayRush deals</button><button class="btn o" style="color:#f5efe0;border-color:#ffffff55" data-a="go" data-v="dna">Find my Room DNA</button></div></div>
+<div class="sec"><h2>⚡ StayRush live now</h2><div class="grid" style="margin-top:14px">${S.deals.slice(0,3).map(dealCard).join("")}</div></div>
+<div class="sec"><h2>More from Slotr</h2><div class="grid" style="margin-top:14px">${[["dna","Room DNA","A short quiz that matches you with the right hotel."],["alerts","Price Alerts","Follow hotels and get instant drop notifications."],["swap","Swap Your Slot","Exchange reservations with approval from the hotel."],["events","Event Spaces","Wedding halls and meeting rooms across the Kingdom."],["map","Explore Map","Find hotels near the venue you need."],["rewards","Rewards Wallet","Every honest review earns points, whatever the rating."]].map(([r,t,d])=>`<div class="card"><div class="bd"><h3>${t}</h3><p class="mut">${d}</p><button class="btn s o" data-a="go" data-v="${r}">Open</button></div></div>`).join("")}</div></div>`;
+const V_stay=()=>{const act=S.bookings.filter(b=>b.t=="h"&&b.st=="Confirmed"),sm=S.sim;
+ const steps=["Guest cancels reservation","Hotel approves discount","Room listed on StayRush","Next guest books instantly"];
+ return `<h1>⚡ StayRush</h1><p class="mut">Cancelled rooms, re-released immediately at a discount approved by the hotel.</p>
+<div class="card" style="margin:16px 0"><div class="bd"><h3>Cancellation simulation</h3><p class="mut">Pick one of your demo reservations and watch it turn into a discounted opportunity.</p>
+${act.length?`<div class="row"><select id="simbk" style="max-width:340px">${act.map(b=>`<option value="${b.id}">${b.name} · ${SAR(b.price)}</option>`).join("")}</select><button class="btn g" data-a="sim" ${sm.running?"disabled":""}>Cancel &amp; simulate</button></div>`:`<p class="mut">No active reservations left. Book one from StayRush or Room DNA first.</p>`}
+<div class="steps">${steps.map((s,i)=>`<div class="stp ${sm.step>=i?"on":""}">${i+1}. ${s}${i==1&&sm.disc&&sm.step>=1?`<br><b>${sm.disc}% approved</b>`:""}</div>`).join("")}</div></div></div>
+<div class="row sp"><h2 style="margin:0">Available now (${S.deals.length})</h2></div><div class="grid" style="margin-top:14px">${S.deals.map(dealCard).join("")||'<p class="mut">All deals booked. Run the simulation to release another.</p>'}</div>`};
+const chips=(k,opts,multi)=>opts.map(o=>`<span class="chip ${(multi?S.dna[k].includes(o):S.dna[k]==o)?"on":""}" data-a="dna" data-k="${k}" data-v="${o}" data-m="${multi?1:0}">${o}</span>`).join(" ");
+function match(h){const d=S.dna;let s=0;s+=d.city=="Any"||h.c==d.city?30:0;s+=d.type=="Any"||(d.type=="Beachfront"?"b":"c")==h.t?20:0;s+=h.p<=d.budget?20:Math.max(0,20-(h.p-d.budget)/20);s+=d.mall?(h.md<=1?10:5):10;s+=d.act.length?10*h.ac.filter(a=>d.act.includes(a)).length/d.act.length:10;s+=d.am.length?10*h.a.filter(a=>d.am.includes(a)).length/d.am.length:10;return Math.round(s)}
+const V_dna=()=>{const d=S.dna;return `<h1>🧬 Room DNA</h1><p class="mut">Tell us what you love and we will match you with hotels.</p><div class="card"><div class="bd">
+<label>1. Preferred city</label><div class="row">${chips("city",["Any",...CITIES])}</div>
+<label>2. Beachfront or city</label><div class="row">${chips("type",["Any","Beachfront","City"])}</div>
+<label>3. Budget per night: <b>${SAR(d.budget)}</b></label><input type="range" min="250" max="1000" step="50" value="${d.budget}" data-i="budget">
+<label>4. Nearby shopping malls and stores</label><div class="row"><span class="chip ${d.mall?"on":""}" data-a="dnaMall">${d.mall?"Yes, keep me close to shopping":"Not important"}</span></div>
+<label>5. Entertainment and activities</label><div class="row">${chips("act",ACT,1)}</div>
+<label>6. Facilities and amenities</label><div class="row">${chips("am",AM,1)}</div>
+<button class="btn g" style="margin-top:16px" data-a="dnaGo">Show my matches</button></div></div>
+${d.res?`<h2 style="margin-top:24px">Your top matches</h2><div class="grid" style="margin-top:12px">${d.res.map(h=>hotelCard(h,`<div class="row sp" style="margin-top:6px"><span class="tag">${match(h)}% match</span><button class="btn s" data-a="book" data-v="${h.i}">Book</button></div>`)).join("")}</div>`:""}`};
+const V_alerts=()=>`<h1>🔔 Price Alerts</h1><p class="mut">Follow hotels and get notified the moment the price falls.</p><div class="row" style="margin:12px 0"><button class="btn g" data-a="drop">Simulate price drop</button><button class="btn o" data-a="readall">Mark all read</button></div>
+<div class="two"><div><h3>Notification centre</h3><div class="card">${S.notes.map(n=>`<div class="li" style="${n.read?"":"border-left:4px solid var(--gold)"}">${n.t}<div class="mut" style="font-size:12px">${n.time}${n.read?"":" · new"}</div></div>`).join("")}</div></div>
+<div><h3>Hotels (tap ♥ to follow)</h3><div class="card">${H.map(h=>`<div class="li row sp"><div><b>${h.n}</b><div class="mut">${h.c} · ${h.p<h.b?`<span class="old">${SAR(h.b)}</span> <b style="color:var(--ok)">${SAR(h.p)}</b>`:SAR(h.p)}</div></div><button class="btn s ${S.watch.has(h.i)?"g":"o"}" data-a="watch" data-v="${h.i}">${S.watch.has(h.i)?"♥ Following":"♡ Follow"}</button></div>`).join("")}</div></div></div>`;
+const V_swap=()=>{const mine=S.bookings.filter(b=>b.t=="h"&&b.st=="Confirmed");return `<h1>🔄 Swap Your Slot</h1><p class="mut">Exchange your reservation instead of cancelling. Every swap needs the service provider’s approval.</p>
+<h3 style="margin-top:18px">Available exchanges</h3><div class="grid">${S.offers.map(o=>{const h=hid(o.hid);return `<div class="card"><div class="bd"><b>${h.n}</b><div class="mut">${h.c} · ${o.room}</div><div class="mut">${o.d} · ${SAR(o.price)}</div><div class="mut">Offered by ${o.owner}</div><div class="row" style="margin-top:8px"><select id="sw${o.id}">${mine.map(b=>`<option value="${b.id}">${b.name}</option>`).join("")||"<option value=''>No reservation</option>"}</select><button class="btn s g" data-a="swapReq" data-v="${o.id}" ${mine.length?"":"disabled"}>Request swap</button></div></div></div>`}).join("")}</div>
+<h3 style="margin-top:24px">My swap requests</h3><div class="card">${S.swaps.map(s=>`<div class="li row sp"><div><b>${s.mine}</b> ⇄ <b>${hid(s.hid).n}</b><div class="mut">With ${s.owner} · ${s.d}</div></div><div class="row"><span class="st ${s.st}">${s.st}</span>${s.st=="Pending"?`<button class="btn s o" data-a="prov" data-v="${s.id}" data-r="1">Hotel approves</button><button class="btn s o" data-a="prov" data-v="${s.id}" data-r="0">Hotel rejects</button>`:""}</div></div>`).join("")||'<div class="li mut">No requests yet.</div>'}</div><div class="note">The hotel decision buttons simulate the service provider’s approval step.</div>`};
+const V_events=()=>`<h1>🏛️ Event Spaces</h1><p class="mut">Wedding halls and meeting rooms. Choose a date to check availability.</p><div class="grid" style="margin-top:14px">${V.map(v=>{const s=S.evSel[v.i]||{};return `<div class="card">${art(v.h,v.k=="Wedding hall"?"h":"c")}<span class="tag n">${v.k}</span>${imgEnd}<div class="bd"><h3 style="margin:0">${v.n}</h3><div class="mut">📍 ${v.c} · up to ${v.cap} guests</div><div class="mut">${v.fac.join(" · ")}</div><b style="font-size:19px">${SAR(v.p)}<span class="mut"> /day</span></b><label>Date</label><input type="date" min="2026-12-05" value="${s.date||""}" data-i="ev${v.i}"><div class="mut" style="margin-top:4px">${s.date?(evBusy(v,s.date)?"❌ Unavailable on this date":"✅ Available"):"Pick a date"}</div><button class="btn g s" style="margin-top:8px" data-a="evBook" data-v="${v.i}">Reserve</button></div></div>`}).join("")}</div>`;
+const evBusy=(v,d)=>(+d.slice(-2)+v.i)%4==0;
+const km=(a,b)=>(Math.hypot(a.x-b.x,a.y-b.y)*0.16).toFixed(1);
+function V_map(){const vs=V.filter(v=>v.c==S.mapC),v=vid(S.mapV)&&vid(S.mapV).c==S.mapC?vid(S.mapV):vs[0],hs=H.filter(h=>h.c==S.mapC).map(h=>({...h,dist:km(h,v)})).sort((a,b)=>a.dist-b.dist);
+ const sea=["Jeddah"].includes(S.mapC)?'<rect width="18" height="70" fill="#7fb3d1" opacity=".5"/>':["Al Khobar","Dammam"].includes(S.mapC)?'<rect x="86" width="14" height="70" fill="#7fb3d1" opacity=".5"/>':"";
+ return `<h1>🗺️ Explore Map</h1><p class="mut">Select a city and venue to see nearby hotels.</p><div class="row" style="margin:10px 0">${CITIES.map(c=>`<span class="chip ${S.mapC==c?"on":""}" data-a="mapC" data-v="${c}">${c}</span>`).join("")}</div>
+<div class="two"><div class="mapw"><svg viewBox="0 0 100 70">${sea}<path d="M0 35H100M50 0V70M20 0L80 70" stroke="#c9bb97" stroke-width=".6" fill="none"/>
+${vs.map(x=>`<g data-a="mapV" data-v="${x.i}" style="cursor:pointer"><circle cx="${x.x}" cy="${x.y}" r="${x.i==v.i?4.5:3.2}" fill="#b8923f" stroke="#0f1c33" stroke-width=".7"/><text x="${x.x}" y="${x.y-5.5}" font-size="3.2" text-anchor="middle" fill="#0f1c33" font-family="system-ui">${x.n}</text></g>`).join("")}
+${hs.map(h=>`<g data-a="book" data-v="${h.i}" style="cursor:pointer"><line x1="${v.x}" y1="${v.y}" x2="${h.x}" y2="${h.y}" stroke="#b8923f" stroke-width=".4" stroke-dasharray="1.5"/><rect x="${h.x-2}" y="${h.y-2}" width="4" height="4" rx="1" fill="#0f1c33"/><text x="${h.x}" y="${h.y+6}" font-size="3" text-anchor="middle" fill="#0f1c33" font-family="system-ui">${h.n.split(" ")[0]} · ${h.p}</text></g>`).join("")}</svg>
+<div class="note" style="margin:8px">Demonstration map: schematic, not real geography. Gold = venues, navy = hotels.</div></div>
+<div><div class="card"><div class="bd"><b>${v.n}</b><div class="mut">${v.k} · ${v.cap} guests · ${SAR(v.p)}</div></div></div><h3 style="margin-top:14px">Hotels near this venue</h3><div class="card">${hs.map(h=>`<div class="li row sp"><div><b>${h.n}</b><div class="mut">${h.dist} km away · ★ ${h.r} · ${SAR(h.p)}/night</div></div><button class="btn s g" data-a="book" data-v="${h.i}">Book</button></div>`).join("")}</div></div></div>`}
+const TIERS=[["Silver",0],["Gold",500],["Platinum",1500]];
+const REW=[["10% off next stay",200,"🏷️"],["Free breakfast voucher",300,"🥐"],["SAR 100 hotel credit",500,"💳"],["Late checkout gift",350,"🕐"],["Spa experience gift",800,"💆"],["Free night upgrade",1000,"✨"]];
+const V_rew=()=>{const done=S.bookings.filter(b=>b.st=="Completed"&&!S.reviewed[b.id]);const tier=[...TIERS].reverse().find(t=>S.pts>=t[1])[0];
+ return `<h1>🎁 Rewards Wallet</h1><div class="two"><div class="card"><div class="bd"><div class="mut">Your points · ${tier} member</div><div class="pts">${S.pts}</div><div class="mut">Earn 100 points per review (+50 for a detailed one). Any rating earns points.</div><h3 style="margin-top:14px">My rewards</h3>${S.redeemed.map(r=>`<div class="li">${r[2]} ${r[0]}<div class="mut" style="font-size:12px">Code ${r[3]}</div></div>`).join("")||'<p class="mut">Nothing redeemed yet.</p>'}</div></div>
+<div class="card"><div class="bd"><h3>Redeem</h3>${REW.map(r=>`<div class="li row sp"><span>${r[2]} ${r[0]}<div class="mut">${r[1]} pts</div></span><button class="btn s ${S.pts>=r[1]?"g":"o"}" data-a="redeem" data-v="${REW.indexOf(r)}">Redeem</button></div>`).join("")}</div></div></div>
+<h2 style="margin-top:24px">Write a review</h2>${done.map(b=>{const rt=S.rate[b.id]||0;return `<div class="card" style="margin-top:12px"><div class="bd"><b>${b.name}</b> <span class="mut">${b.d}</span><div>${[1,2,3,4,5].map(n=>`<button class="star ${rt>=n?"on":""}" data-a="rate" data-v="${b.id}" data-n="${n}">★</button>`).join("")}</div><textarea rows="2" placeholder="Share your honest experience" data-i="rv${b.id}">${S.rv[b.id]||""}</textarea><button class="btn g s" style="margin-top:8px" data-a="review" data-v="${b.id}">Submit review</button></div></div>`}).join("")||'<p class="mut">All completed stays reviewed. Thank you!</p>'}`};
+const V_bk=()=>`<h1>📋 My Bookings</h1><div class="card" style="margin-top:12px">${S.bookings.map(b=>`<div class="li row sp"><div><b>${b.name}</b> <span class="st ${b.st}">${b.st}</span><div class="mut">${b.city} · ${b.d} · ${SAR(b.price)} · Ref ${b.ref}</div></div>${b.st=="Confirmed"&&b.t=="h"?`<button class="btn s o" data-a="cancel" data-v="${b.id}">Cancel</button>`:""}</div>`).join("")}</div><div class="note">Cancelling a hotel booking releases it on StayRush at a hotel-approved discount.</div>`;
+function modal(){const m=S.modal;if(!m)return "";if(m.done)return `<div class="modal"><div class="box"><h2>✅ Booking confirmed</h2><p>${m.done}</p><p class="mut">Simulated confirmation. No payment was taken.</p><button class="btn g" data-a="close">Done</button></div></div>`;
+ return `<div class="modal"><div class="box"><h3>${m.title}</h3><p class="mut">${m.sub}</p><div class="row sp"><span class="mut">Total</span><b class="new" style="color:var(--ink)">${SAR(m.price)}</b></div><label>Full name</label><input id="mn" value="Guest Demo"><label>Check-in date</label><input id="md" type="date" value="2026-12-20"><label>${m.ev?"Guests":"Nights"}</label><select id="mq">${(m.ev?[50,100,200,300]:[1,2,3,4]).map(n=>`<option>${n}</option>`).join("")}</select><div class="row" style="margin-top:14px"><button class="btn g" data-a="confirm">Confirm (simulated)</button><button class="btn o" data-a="close">Cancel</button></div></div></div>`}
+const VIEWS={home:V_home,stayrush:V_stay,dna:V_dna,alerts:V_alerts,swap:V_swap,events:V_events,map:V_map,rewards:V_rew,bookings:V_bk};
+function render(){document.getElementById("nav").innerHTML=NAV.map(([r,t])=>`<a data-a="go" data-v="${r}" class="${S.route==r?"on":""}">${t}</a>`).join("");
+ document.getElementById("app").innerHTML=VIEWS[S.route]();document.getElementById("ov").innerHTML=modal();const u=unread();document.getElementById("bc").textContent=u||"";document.getElementById("bc").style.display=u?"":"none";tick()}
+function tick(){document.querySelectorAll(".cd").forEach(e=>{const s=Math.max(0,Math.floor((e.dataset.e-Date.now())/1000));e.textContent=Math.floor(s/60)+"m "+String(s%60).padStart(2,"0")+"s"})}
+setInterval(tick,1000);
+function go(r){S.route=r;if(location.hash!="#"+r)location.hash=r;render();scrollTo(0,0)}
+addEventListener("hashchange",()=>{const r=location.hash.slice(1);if(VIEWS[r]&&r!=S.route){S.route=r;render()}});
+function addBk(o){S.bookings.unshift({id:"B"+nid(),t:o.t||"h",ref:"SLT-"+Math.floor(1000+Math.random()*9000),st:"Confirmed",...o})}
+document.addEventListener("input",e=>{const k=e.target.dataset.i;if(!k)return;if(k=="budget"){S.dna.budget=+e.target.value;e.target.previousElementSibling.innerHTML="3. Budget per night: <b>"+SAR(S.dna.budget)+"</b>"}else if(k.startsWith("rv"))S.rv[k.slice(2)]=e.target.value;else if(k.startsWith("ev")){S.evSel[k.slice(2)]={date:e.target.value};render()}});
+document.addEventListener("click",e=>{const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,v=el.dataset.v,$=id=>document.getElementById(id);
+ if(a=="go")go(v);
+ else if(a=="dna"){const k=el.dataset.k;if(el.dataset.m=="1"){const i=S.dna[k].indexOf(v);i<0?S.dna[k].push(v):S.dna[k].splice(i,1)}else S.dna[k]=v;render()}
+ else if(a=="dnaMall"){S.dna.mall=!S.dna.mall;render()}
+ else if(a=="dnaGo"){S.dna.res=[...H].sort((x,y)=>match(y)-match(x)).slice(0,3);render();toast("Matches ready")}
+ else if(a=="book"){const h=hid(v);S.modal={title:h.n,sub:h.c+" · Deluxe King",price:h.p,unit:h.p,hid:h.i,name:h.n,city:h.c};render()}
+ else if(a=="bookDeal"){const d=S.deals.find(x=>x.id==v),h=hid(d.hid),[,p]=dealPrice(d);S.modal={title:h.n+" (StayRush)",sub:h.c+" · "+d.room+" · −"+d.disc+"%",price:p,unit:p,hid:h.i,name:h.n,city:h.c,deal:d.id,disc:d.disc};render()}
+ else if(a=="evBook"){const x=vid(v),s=S.evSel[v];if(!s||!s.date)return toast("Pick a date first");if(evBusy(x,s.date))return toast("That date is unavailable");S.modal={title:x.n,sub:x.c+" · "+s.date,price:x.p,ev:1,v:x.i,name:x.n,city:x.c,date:s.date};render()}
+ else if(a=="close"){S.modal=null;render()}
+ else if(a=="confirm"){const m=S.modal,q=+$("mq").value,d=$("md").value,nm=$("mn").value||"Guest";
+  if(m.ev){addBk({t:"e",name:m.name,city:m.city,d:m.date+" · "+q+" guests",price:m.price});m.done=nm+", "+m.name+" is reserved for "+m.date+"."}
+  else{const tot=m.unit*q;addBk({hid:m.hid,name:m.name,city:m.city,d:d+" · "+q+" night"+(q>1?"s":""),price:tot});if(m.deal){const dl=S.deals.find(x=>x.id==m.deal);dl.left--;if(dl.left<1)S.deals=S.deals.filter(x=>x!=dl)}m.done=nm+", your stay at "+m.name+" from "+d+" ("+q+" nights) totals "+SAR(tot)+(m.disc?" with "+m.disc+"% StayRush savings":"")+"."}
+  S.pts+=0;note("Booking confirmed: "+m.name);render()}
+ else if(a=="cancel"||a=="sim"){const id=a=="cancel"?v:$("simbk").value,b=S.bookings.find(x=>x.id==id);if(!b)return;const h=hid(b.hid),disc=[20,25,30,35,40][Math.floor(Math.random()*5)];
+  b.st="Cancelled";S.sim={step:0,running:true};if(a=="cancel")go("stayrush");else render();
+  setTimeout(()=>{S.sim={step:1,disc,running:true};render()},900);setTimeout(()=>{S.sim.step=2;addDeal(h,"Deluxe King",disc);render()},1900);setTimeout(()=>{S.sim.step=3;S.sim.running=false;render();toast("Another guest just booked it at −"+disc+"%")},3200)}
+ else if(a=="watch"){S.watch.has(+v)?S.watch.delete(+v):S.watch.add(+v);render()}
+ else if(a=="drop"){const w=[...S.watch].map(hid);if(!w.length)return toast("Follow a hotel first");const h=w[Math.floor(Math.random()*w.length)],old=h.p;h.p=Math.round(old*(0.85+Math.random()*0.07)/5)*5;note(`Price drop at ${h.n}: ${SAR(old)} → ${SAR(h.p)} (original ${SAR(h.b)})`);render();toast("🔔 Price drop at "+h.n)}
+ else if(a=="readall"){S.notes.forEach(n=>n.read=true);render()}
+ else if(a=="swapReq"){const bid=$("sw"+v).value,b=S.bookings.find(x=>x.id==bid),o=S.offers.find(x=>x.id==v);if(!b)return;S.swaps.unshift({id:nid(),bid,offer:v,mine:b.name,hid:o.hid,owner:o.owner,d:o.d,st:"Pending"});render();toast("Swap request sent to provider")}
+ else if(a=="prov"){const s=S.swaps.find(x=>x.id==v);s.st=el.dataset.r=="1"?"Approved":"Rejected";if(s.st=="Approved"){const b=S.bookings.find(x=>x.id==s.bid),o=S.offers.find(x=>x.id==s.offer),h=hid(o.hid);Object.assign(b,{hid:h.i,name:h.n,city:h.c,d:o.d,price:o.price});S.offers=S.offers.filter(x=>x!=o)}note("Swap "+s.st.toLowerCase()+": "+s.mine+" ⇄ "+hid(s.hid).n);render();toast("Swap "+s.st.toLowerCase())}
+ else if(a=="mapC"){S.mapC=v;S.mapV=V.find(x=>x.c==v).i;render()}else if(a=="mapV"){S.mapV=+v;render()}
+ else if(a=="rate"){S.rate[v]=+el.dataset.n;render()}
+ else if(a=="review"){if(!S.rate[v])return toast("Please choose a star rating");const long=(S.rv[v]||"").length>25,p=100+(long?50:0);S.reviewed[v]=1;S.pts+=p;render();toast("Thank you! +"+p+" points added to your wallet")}
+ else if(a=="redeem"){const r=REW[v];if(S.pts<r[1])return toast("Not enough points yet");S.pts-=r[1];S.redeemed.unshift([...r,"SLR-"+Math.floor(1000+Math.random()*9000)]);render();toast("Redeemed: "+r[0])}
+});
+const r0=location.hash.slice(1);if(VIEWS[r0])S.route=r0;render();
+</script></body></html>
